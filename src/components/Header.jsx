@@ -1,4 +1,4 @@
-import logo from '../assets/Logo5.PNG';
+import logo from '../assets/Logo5.png';
 
 export default function Header() {
  return (
