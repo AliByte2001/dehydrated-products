@@ -48,7 +48,7 @@ export default function About() {
           max-w-3xl mx-auto text-center 
           mt-4
         ">
-          Welcome to Kisan Agro, the proud manufacturer behind the trusted brand **Rich Nutra**. We specialize in premium-quality dehydrated foods & dehydrated superfood powders, including Ashwagandha, Shatavari, and Banana powder. Our products are carefully processed to retain their **natural goodness** and provide you with pure, healthy, and nutrient-rich supplements. Explore our range of natural powders crafted to support your wellness journey. Whether you need **bulk supplies** for your business or branded products for retail, Rich Nutra offers unmatched quality and consistency. Discover the power of nature with Rich Nutra — your source for authentic, reliable superfood powders.
+          Welcome to Kisan Agro, the proud manufacturer behind the trusted brand <strong>Rich Nutra</strong>. We specialize in premium-quality dehydrated foods & dehydrated superfood powders, including Ashwagandha, Shatavari, and Banana powder. Our products are carefully processed to retain their <strong>natural goodness</strong> and provide you with <strong>pure</strong> , <strong>healthy</strong>, and nutrient-rich supplements. Explore our range of natural powders crafted to support your wellness journey. Whether you need <strong>bulk supplies</strong> for your business or branded products for retail, Rich Nutra offers unmatched quality and consistency. Discover the power of nature with Rich Nutra — your source for authentic, reliable superfood powders.
         </p>
 
         {/* Continue reading link */}

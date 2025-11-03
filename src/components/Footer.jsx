@@ -1,3 +1,32 @@
+import { useLocation, useNavigate } from "react-router-dom";
+import React from "react";
+
+function FooterNavLink({ homeId, routeTo, className, children }) {
+  const { pathname } = useLocation();
+  const navigate = useNavigate();
+
+  const onClick = (e) => {
+    e.preventDefault();
+    if (pathname === "/") {
+      const el = document.getElementById(homeId);
+      if (el) {
+        el.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    } else {
+      navigate(routeTo);
+    }
+  };
+
+  // Provide a meaningful href for accessibility; click is intercepted.
+  const href = pathname === "/" ? `/#${homeId}` : routeTo;
+
+  return (
+    <a href={href} onClick={onClick} className={className}>
+      {children}
+    </a>
+  );
+}
+
 export default function Footer() {
   return (
     <footer
@@ -6,12 +35,12 @@ export default function Footer() {
     >
       <div
         className="
-        max-w-6xl xl:max-w-7xl 2xl:max-w-8xl 
-        mx-auto 
-        px-4 sm:px-6 lg:px-8 xl:px-10 
-        grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 
-        gap-8 lg:gap-6 xl:gap-8
-      "
+          max-w-6xl xl:max-w-7xl 2xl:max-w-8xl 
+          mx-auto 
+          px-4 sm:px-6 lg:px-8 xl:px-10 
+          grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 
+          gap-8 lg:gap-6 xl:gap-8
+        "
       >
         {/* 1. Contact Us */}
         <div>
@@ -27,7 +56,7 @@ export default function Footer() {
                   __html: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" class="h-6 w-6 fill-current"><path d="M112 128C85.5 128 64 149.5 64 176C64 191.1 71.1 205.3 83.2 214.4L291.2 370.4C308.3 383.2 331.7 383.2 348.8 370.4L556.8 214.4C568.9 205.3 576 191.1 576 176C576 149.5 554.5 128 528 128L112 128zM64 260L64 448C64 483.3 92.7 512 128 512L512 512C547.3 512 576 483.3 576 448L576 260L377.6 408.8C343.5 434.4 296.5 434.4 262.4 408.8L64 260z"/></svg>`,
                 }}
               />
-              <span>Email: kisanagro2023@gmail.com </span>
+              <span>Email: kisanagro2023@gmail.com</span>
             </a>
 
             {/* Second Email */}
@@ -40,7 +69,7 @@ export default function Footer() {
                   __html: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" class="h-6 w-6 fill-current"><path d="M112 128C85.5 128 64 149.5 64 176C64 191.1 71.1 205.3 83.2 214.4L291.2 370.4C308.3 383.2 331.7 383.2 348.8 370.4L556.8 214.4C568.9 205.3 576 191.1 576 176C576 149.5 554.5 128 528 128L112 128zM64 260L64 448C64 483.3 92.7 512 128 512L512 512C547.3 512 576 483.3 576 448L576 260L377.6 408.8C343.5 434.4 296.5 434.4 262.4 408.8L64 260z"/></svg>`,
                 }}
               />
-              <span>Email: richnutra@gmail.com </span>
+              <span>Email: richnutra@gmail.com</span>
             </a>
 
             <a
@@ -54,6 +83,7 @@ export default function Footer() {
               />
               <span>Phone: +91-9370110092</span>
             </a>
+
             <div className="flex items-center space-x-2 mt-1">
               <span
                 dangerouslySetInnerHTML={{
@@ -70,21 +100,34 @@ export default function Footer() {
           <h3 className="text-lg sm:text-xl font-bold mb-3">Quick Links</h3>
           <ul className="space-y-2">
             <li>
-              <a href="#aboutus" className="hover:text-yellow-300 transition-colors">
+              <FooterNavLink
+                homeId="aboutus"
+                routeTo="/about"
+                className="hover:text-yellow-300 transition-colors"
+              >
                 About Us
-              </a>
+              </FooterNavLink>
             </li>
             <li>
-              <a href="#products" className="hover:text-yellow-300 transition-colors">
+              <FooterNavLink
+                homeId="products"
+                routeTo="/"
+                className="hover:text-yellow-300 transition-colors"
+              >
                 Products
-              </a>
+              </FooterNavLink>
             </li>
             <li>
-              <a href="#infrastructure" className="hover:text-yellow-300 transition-colors">
+              <FooterNavLink
+                homeId="infrastructure"
+                routeTo="/infrastructure"
+                className="hover:text-yellow-300 transition-colors"
+              >
                 Infrastructure
-              </a>
+              </FooterNavLink>
             </li>
             <li>
+              {/* Enquiry is a dedicated page already */}
               <a href="/enquiry" className="hover:text-yellow-300 transition-colors">
                 Enquiry
               </a>
@@ -176,7 +219,7 @@ export default function Footer() {
             src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3724.5849317002267!2d75.80543067471392!3d21.00926898844877!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bd9a50b3c00fecf%3A0x60c8359d20b738c1!2sKisan%20Agro!5e0!3m2!1sen!2sin!4v1761139429606!5m2!1sen!2sin"
             width="100%"
             height="200"
-            style={{ border: 0, borderRadius: '8px' }}
+            style={{ border: 0, borderRadius: "8px" }}
             allowFullScreen=""
             loading="lazy"
             referrerPolicy="no-referrer-when-downgrade"
@@ -188,12 +231,11 @@ export default function Footer() {
       {/* Copyright & Attribution */}
       <p className="mt-8 sm:mt-10 lg:mt-12 text-xs sm:text-sm border-t border-green-700/50 pt-6 px-4 flex flex-col sm:flex-row justify-center sm:justify-between items-center space-y-2 sm:space-y-0">
         <span className="order-2 sm:order-1 sm:absolute sm:left-1/2 sm:transform sm:-translate-x-1/2">
-            © 2025 RICH NUTRA. All rights reserved.
+          © 2025 RICH NUTRA. All rights reserved.
         </span>
-        
-        {/* Attribution Link (Stays on the right side) */}
+
         <span className="order-1 sm:order-2 sm:ml-auto">
-          Design By:{' '}
+          Design By:{" "}
           <a
             href="mailto:anasalisayyed258@gmail.com"
             className="text-yellow-300 hover:text-white transition-colors"
